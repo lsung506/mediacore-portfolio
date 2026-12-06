@@ -315,6 +315,7 @@ a#MOVE_TOP_BTN {
 	});
 	
 	$(window).resize(function() {
+		if (!m_slider) return;
 		if ($(window).width() > 767 && $(window).height() > 900) {
 			/*m_slider.slick('unslick'); 		*/
 		}else{ 			
