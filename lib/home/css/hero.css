@@ -1,0 +1,69 @@
+/* 메인 비주얼 (시안 : mediacore-hero.html) */
+@font-face{font-family:"PretendardHero";src:url(../../../font/pretendard-hero.woff2) format("woff2");font-weight:100 900;font-display:swap}
+/* 문구를 바꿔 위 글꼴에 없는 글자가 생기면 아래 전체 글꼴을 쓴다 */
+@font-face{font-family:"Pretendard";src:url(../../../font/Pretendard-Light.woff) format("woff");font-weight:300;font-display:swap}
+@font-face{font-family:"Pretendard";src:url(../../../font/Pretendard-SemiBold.woff) format("woff");font-weight:600;font-display:swap}
+@font-face{font-family:"Pretendard";src:url(../../../font/Pretendard-ExtraBold.woff) format("woff");font-weight:800;font-display:swap}
+.section1:before{content:none}
+.mv{
+  --bg:#070b16;
+  /* 회사 심볼 키컬러 */
+  --c1:#3bb8eb;  --c1-rgb:59,184,235;   /* 파랑 */
+  --c2:#c3d72b;  --c2-rgb:195,215,43;   /* 연두 */
+  --c3:#fdd118;  --c3-rgb:253,209,24;   /* 노랑 */
+  --brand:var(--c1);
+  --brand-rgb:59,184,235;
+  --text:#ffffff;
+  --sub:rgba(255,255,255,.72);
+  --line:rgba(255,255,255,.14);
+}
+.mv *{box-sizing:border-box;margin:0;padding:0}
+.mv{position:absolute;inset:0;overflow:hidden;text-align:left;background:var(--bg);color:var(--text);font-family:"PretendardHero","Pretendard",sans-serif;-webkit-font-smoothing:antialiased}
+.mv canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.mv .shade{position:absolute;inset:0;pointer-events:none;
+  background:
+   linear-gradient(90deg,rgba(7,11,22,.92) 0%,rgba(7,11,22,.6) 38%,rgba(7,11,22,0) 64%),
+   linear-gradient(0deg,rgba(7,11,22,.85) 0%,rgba(7,11,22,0) 30%),
+   linear-gradient(180deg,rgba(7,11,22,.7) 0%,rgba(7,11,22,0) 18%)}
+
+/* 슬라이드 텍스트 */
+.mv .mv_slides{position:absolute;left:max(24px,calc(50% - 576px));top:50%;transform:translateY(-54%);z-index:4;width:min(780px,88vw)}
+.mv .mv_slide{position:absolute;left:0;top:0;width:100%;opacity:0;visibility:hidden;transform:translateY(16px);transition:opacity .8s ease,transform .8s ease,visibility 0s .8s}
+.mv .mv_slide.on{position:relative;opacity:1;visibility:visible;transform:none;transition:opacity .9s ease .2s,transform .9s ease .2s,visibility 0s}
+.mv .eyebrow{display:inline-block;font-size:15px;font-weight:600;letter-spacing:.08em;color:var(--brand);margin-bottom:22px;padding-left:28px;position:relative}
+.mv .eyebrow::before{content:"";position:absolute;left:0;top:50%;width:18px;height:13px;transform:translateY(-55%);
+  background:linear-gradient(var(--c1),var(--c1)) 0 100%/4px 7px no-repeat,linear-gradient(var(--c2),var(--c2)) 7px 100%/4px 10px no-repeat,linear-gradient(var(--c3),var(--c3)) 14px 100%/4px 13px no-repeat}
+.mv h2{font-size:clamp(34px,4.4vw,60px);line-height:1.22;font-weight:300;letter-spacing:-.025em;word-break:keep-all}
+.mv h2 strong{font-weight:800}
+.mv .kw{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px}
+.mv .kw span{font-size:14px;color:var(--sub);border:1px solid var(--line);border-radius:999px;padding:7px 14px;background:rgba(255,255,255,.03)}
+.mv .more{display:inline-flex;align-items:center;gap:10px;margin-top:38px;color:#fff;text-decoration:none;font-weight:600;font-size:15px;border-bottom:1px solid rgba(255,255,255,.5);padding-bottom:6px}
+.mv .more:hover{border-color:var(--brand);color:var(--brand)}
+
+/* 인디케이터 */
+.mv .ctrl{position:absolute;left:max(24px,calc(50% - 576px));bottom:56px;z-index:5;display:flex;align-items:flex-end;gap:28px}
+.mv .dots{display:flex;gap:22px;list-style:none}
+.mv .dots button{all:unset;cursor:pointer;display:block;width:150px;color:rgba(255,255,255,.5);font-size:13px;font-weight:500}
+.mv .dots button b{display:block;font-size:14px;font-weight:700;margin-bottom:6px;color:inherit}
+.mv .dots .bar{display:block;height:2px;background:rgba(255,255,255,.18);margin-top:10px;position:relative;overflow:hidden}
+.mv .dots .bar i{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,var(--c1),var(--c2) 50%,var(--c3))}
+.mv .dots button[aria-current="true"]{color:#fff}
+.mv .dots button:focus-visible,.mv .pause:focus-visible,.mv .more:focus-visible{outline:2px solid var(--brand);outline-offset:4px}
+.mv .pause{all:unset;cursor:pointer;width:36px;height:36px;border:1px solid rgba(255,255,255,.35);border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none}
+.mv .pause span{display:block;width:10px;height:12px;border-left:3px solid #fff;border-right:3px solid #fff}
+.mv .pause.paused span{width:0;height:0;border:0;border-left:11px solid #fff;border-top:7px solid transparent;border-bottom:7px solid transparent;margin-left:3px}
+
+.mv .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+@media (max-width:900px){
+.mv .mv_slides{left:24px;width:calc(100% - 48px);top:auto;bottom:104px;transform:none}
+.mv h2{font-size:30px}
+.mv .kw{margin-top:20px}.mv .kw span{font-size:13px;padding:6px 12px}
+.mv .more{margin-top:24px}
+.mv .ctrl{left:24px;right:24px;bottom:32px}
+.mv .dots{gap:10px;flex:1}
+.mv .dots li{flex:1}
+.mv .dots button{width:100%}
+.mv .dots button span.t{display:none}
+.mv .shade{background:linear-gradient(0deg,rgba(7,11,22,.95) 0%,rgba(7,11,22,.85) 45%,rgba(7,11,22,0) 60%)}
+}
